@@ -20,7 +20,6 @@ Create an API key on the [API keys page](https://assetfeed.com/api-keys) and pas
 
 ## Known Issues and Limitations
 - English text only. Text under 50 words or in another language is not scored; the response has `status` set to `too_short` or `unsupported_language`.
-- 20 requests a minute for each account.
 - Checks made with an API key are not stored.
 
 ## API Documentation
