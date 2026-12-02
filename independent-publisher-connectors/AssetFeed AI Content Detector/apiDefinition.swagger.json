@@ -14,7 +14,9 @@
   "schemes": [
     "https"
   ],
-  "consumes": [],
+  "consumes": [
+    "application/json"
+  ],
   "produces": [
     "application/json"
   ],
@@ -146,6 +148,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "The request is not valid, for example text under 50 words or not in English"
           },
           "401": {
             "description": "The API key is missing or not valid"
