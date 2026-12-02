@@ -1,0 +1,179 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0",
+    "title": "AssetFeed AI Content Detector",
+    "description": "Estimates how much of an English text reads as AI-written. Returns the AI-written share, a verdict and a score for each text segment. The result is a probabilistic estimate, not proof.",
+    "contact": {
+      "name": "AssetFeed",
+      "url": "https://assetfeed.com"
+    }
+  },
+  "host": "api.assetfeed.com",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [],
+  "produces": [
+    "application/json"
+  ],
+  "x-ms-connector-metadata": [
+    {
+      "propertyName": "Website",
+      "propertyValue": "https://assetfeed.com/ai-content-detector"
+    },
+    {
+      "propertyName": "Privacy policy",
+      "propertyValue": "https://assetfeed.com/privacy-policy"
+    },
+    {
+      "propertyName": "Categories",
+      "propertyValue": "AI;Content and Files"
+    }
+  ],
+  "paths": {
+    "/api/v1/ai-detector/checks": {
+      "post": {
+        "summary": "Check text for AI-written content",
+        "description": "Estimates the AI-written share of an English text of 50 to 30,000 words. Write one paragraph per line. Checks made with an API key are not stored.",
+        "operationId": "CheckText",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "title": "Text",
+                  "description": "English text, one paragraph per line. At least 50 words.",
+                  "x-ms-summary": "Text"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detector result",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "title": "Result",
+                  "description": "Detector result",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "title": "Status",
+                      "description": "ok when the text was scored; too_short or unsupported_language otherwise"
+                    },
+                    "ai_fraction": {
+                      "type": "number",
+                      "format": "double",
+                      "title": "AI-written share",
+                      "description": "Share of the text that reads as AI-written, from 0 to 1"
+                    },
+                    "unsure_fraction": {
+                      "type": "number",
+                      "format": "double",
+                      "title": "Unsure share",
+                      "description": "Share of the text the detector could not classify, from 0 to 1"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "title": "Verdict",
+                      "description": "Overall classification of the text"
+                    },
+                    "words": {
+                      "type": "integer",
+                      "format": "int32",
+                      "title": "Words",
+                      "description": "Number of words in the text"
+                    },
+                    "windows": {
+                      "type": "array",
+                      "title": "Segments",
+                      "description": "Scores for each text segment",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "paragraphs": {
+                            "type": "array",
+                            "title": "Paragraphs",
+                            "description": "Paragraph indexes covered by the segment",
+                            "items": {
+                              "type": "integer",
+                              "format": "int32"
+                            }
+                          },
+                          "words": {
+                            "type": "integer",
+                            "format": "int32",
+                            "title": "Words",
+                            "description": "Number of words in the segment"
+                          },
+                          "score": {
+                            "type": "number",
+                            "format": "double",
+                            "title": "Score",
+                            "description": "AI-written score of the segment"
+                          },
+                          "verdict": {
+                            "type": "string",
+                            "title": "Verdict",
+                            "description": "Classification of the segment"
+                          }
+                        }
+                      }
+                    },
+                    "detector_version": {
+                      "type": "string",
+                      "title": "Detector version",
+                      "description": "Version of the detector that scored the text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or not valid"
+          },
+          "402": {
+            "description": "Not enough credits"
+          },
+          "429": {
+            "description": "Too many requests"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {},
+  "parameters": {},
+  "responses": {},
+  "securityDefinitions": {
+    "API Key": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "X-Api-Token"
+    }
+  },
+  "security": [
+    {
+      "API Key": []
+    }
+  ],
+  "tags": []
+}
